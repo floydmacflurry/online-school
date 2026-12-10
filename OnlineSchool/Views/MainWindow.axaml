@@ -1,0 +1,153 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="using:Avalonia.Data.Converters"
+        x:Class="OnlineSchool.Views.MainWindow"
+        Title="OnlineSchool — пространство для обучения"
+        Width="1366" Height="768" MinWidth="1050" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Background="#F4F6FA">
+  <Window.Styles>
+    <Style Selector="TextBlock.h1"><Setter Property="FontSize" Value="28"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="#18233B"/></Style>
+    <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="#71809A"/></Style>
+    <Style Selector="TextBox"><Setter Property="Padding" Value="12,9"/><Setter Property="BorderBrush" Value="#DCE3EF"/><Setter Property="CornerRadius" Value="9"/><Setter Property="Background" Value="White"/></Style>
+    <Style Selector="ComboBox"><Setter Property="Padding" Value="8,6"/><Setter Property="BorderBrush" Value="#DCE3EF"/><Setter Property="CornerRadius" Value="9"/></Style>
+    <Style Selector="Button"><Setter Property="Padding" Value="14,9"/><Setter Property="CornerRadius" Value="9"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/></Style>
+    <Style Selector="Button.primary"><Setter Property="Background" Value="#5548E8"/><Setter Property="Foreground" Value="White"/></Style>
+    <Style Selector="Button.nav"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#50607A"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Padding" Value="14,11"/></Style>
+    <Style Selector="Button.danger"><Setter Property="Background" Value="#FCE8E8"/><Setter Property="Foreground" Value="#B42318"/></Style>
+  </Window.Styles>
+
+  <Grid>
+    <Grid IsVisible="{Binding !IsAuthenticated}" Background="#F4F6FA">
+      <Border Width="900" Height="570" CornerRadius="24" Background="White" HorizontalAlignment="Center" VerticalAlignment="Center" BoxShadow="0 12 50 0 #18233B18">
+        <Grid ColumnDefinitions="*,*">
+          <Border Background="#5145E5" CornerRadius="24,0,0,24" Padding="48">
+            <StackPanel VerticalAlignment="Center" Spacing="22">
+              <Border Width="58" Height="58" Background="#FFFFFF25" CornerRadius="17" HorizontalAlignment="Left"><TextBlock Text="✦" FontSize="32" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+              <TextBlock Text="Учитесь тому,&#10;что меняет будущее" FontSize="32" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+              <TextBlock Text="Курсы, практика и прогресс — в одном удобном пространстве." FontSize="16" Foreground="#E5E3FF" TextWrapping="Wrap"/>
+              <Border Background="#FFFFFF18" CornerRadius="14" Padding="17"><TextBlock Text="✦  5 курсов · 20 коротких уроков · 3 преподавателя" Foreground="White" TextWrapping="Wrap"/></Border>
+            </StackPanel>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="52,40" Spacing="14">
+            <TextBlock Text="Добро пожаловать" Classes="h1"/>
+            <TextBlock Text="Войдите или создайте бесплатный аккаунт" Classes="muted" Margin="0,0,0,13"/>
+            <TextBlock Text="Имя" IsVisible="{Binding IsRegistering}" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding FullName}" PlaceholderText="Как к вам обращаться" IsVisible="{Binding IsRegistering}"/>
+            <TextBlock Text="Электронная почта" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding Email}" PlaceholderText="you@example.com"/>
+            <TextBlock Text="Пароль" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding Password}" PasswordChar="●" PlaceholderText="Не менее 8 символов"/>
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#B42318" TextWrapping="Wrap"/>
+            <Button Content="{Binding LoginActionText}" Command="{Binding AuthenticateCommand}" Classes="primary" HorizontalAlignment="Stretch" Margin="0,8,0,0"/>
+            <Button Content="{Binding LoginToggleText}" Command="{Binding ToggleRegistrationCommand}" Background="Transparent" Foreground="#5548E8"/>
+            <TextBlock Text="Демо: student@onlineschool.ru · Demo123!" Classes="muted" FontSize="12" TextWrapping="Wrap" Margin="0,7,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Grid IsVisible="{Binding IsAuthenticated}" ColumnDefinitions="236,*">
+      <Border Grid.Column="0" Background="White" BorderBrush="#E8ECF3" BorderThickness="0,0,1,0" Padding="18,22">
+        <DockPanel LastChildFill="True">
+          <StackPanel DockPanel.Dock="Top" Spacing="23">
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="5,0,0,18">
+              <Border Width="38" Height="38" Background="#5548E8" CornerRadius="12"><TextBlock Text="✦" Foreground="White" FontSize="23" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+              <StackPanel VerticalAlignment="Center"><TextBlock Text="OnlineSchool" FontWeight="Bold" FontSize="17" Foreground="#18233B"/><TextBlock Text="ПРОСТРАНСТВО ЗНАНИЙ" FontSize="9" Foreground="#8793A8"/></StackPanel>
+            </StackPanel>
+            <StackPanel Spacing="5">
+              <TextBlock Text="ОБУЧЕНИЕ" FontSize="10" FontWeight="Bold" Foreground="#9AA5B8" Margin="13,0,0,4"/>
+              <Button Content="⌂   Главная" Command="{Binding ShowDashboardCommand}" Classes="nav"/>
+              <Button Content="▦   Каталог курсов" Command="{Binding ShowCatalogCommand}" Classes="nav"/>
+              <Button Content="▣   Мои курсы" Command="{Binding ShowMyCoursesCommand}" Classes="nav"/>
+              <Button Content="⚙   Пользователи" Command="{Binding ShowAdminCommand}" Classes="nav" IsVisible="{Binding IsAdmin}"/>
+            </StackPanel>
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom" Spacing="12">
+            <Border Background="#F4F5FF" CornerRadius="14" Padding="13">
+              <StackPanel Spacing="8"><TextBlock Text="Продолжайте учиться" FontWeight="SemiBold" Foreground="#29265A"/><TextBlock Text="Маленькие шаги каждый день." TextWrapping="Wrap" FontSize="12" Foreground="#7773A8"/><Button Content="Открыть каталог" Command="{Binding ShowCatalogCommand}" Classes="primary" Padding="10,8"/></StackPanel>
+            </Border>
+            <Button Content="◉   Мой профиль" Command="{Binding ShowProfileCommand}" Classes="nav"/>
+            <Border BorderBrush="#E8ECF3" BorderThickness="0,1,0,0" Padding="4,14,4,0">
+              <Grid ColumnDefinitions="38,*,Auto">
+                <Border Width="36" Height="36" Background="#E9E8FF" CornerRadius="18"><TextBlock Text="{Binding UserInitial}" FontSize="12" FontWeight="Bold" Foreground="#5548E8" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                <StackPanel Grid.Column="1" Margin="9,1,0,0"><TextBlock Text="{Binding UserDisplay}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding RoleDisplay}" FontSize="11" Foreground="#8591A7"/></StackPanel>
+                <Button Grid.Column="2" Content="↪" Command="{Binding SignOutCommand}" Background="Transparent" Padding="8" ToolTip.Tip="Выйти"/>
+              </Grid>
+            </Border>
+          </StackPanel>
+        </DockPanel>
+      </Border>
+
+      <Grid Grid.Column="1" RowDefinitions="70,*">
+        <Border Grid.Row="0" Background="White" BorderBrush="#E8ECF3" BorderThickness="0,0,0,1" Padding="30,0">
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Section}" FontSize="15" FontWeight="SemiBold" Foreground="#4C5A72" VerticalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="{Binding StatusMessage}" Foreground="#59667D" FontSize="12" VerticalAlignment="Center" Margin="0,0,18,0" MaxWidth="360" TextTrimming="CharacterEllipsis" IsVisible="{Binding HasStatusMessage}"/>
+            <TextBlock Grid.Column="2" Text="Сохранение…" Foreground="#5548E8" FontSize="12" VerticalAlignment="Center" Margin="0,0,18,0" IsVisible="{Binding IsBusy}"/>
+            <Border Grid.Column="3" Background="#F0EEFF" CornerRadius="18" Padding="11,7"><TextBlock Text="{Binding RoleDisplay}" Foreground="#5548E8" FontSize="12" FontWeight="SemiBold"/></Border>
+          </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="1" Padding="32,27">
+          <Grid>
+            <!-- Dashboard -->
+            <StackPanel IsVisible="{Binding IsDashboard}" Spacing="23">
+              <StackPanel><TextBlock Text="{Binding Greeting}" Classes="h1"/><TextBlock Text="Ваш учебный кабинет. Продолжайте в своем темпе." Classes="muted" Margin="0,7,0,0"/></StackPanel>
+              <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+                <Border Background="White" CornerRadius="16" Padding="20"><StackPanel Spacing="12"><TextBlock Text="Курсы" Classes="muted"/><TextBlock Text="{Binding CourseCount}" FontSize="30" FontWeight="Bold" Foreground="#18233B"/><TextBlock Text="доступно в кабинете" FontSize="11" Foreground="#8C98AC"/></StackPanel></Border>
+                <Border Grid.Column="1" Background="White" CornerRadius="16" Padding="20"><StackPanel Spacing="12"><TextBlock Text="Завершено уроков" Classes="muted"/><TextBlock Text="{Binding LessonCount}" FontSize="30" FontWeight="Bold" Foreground="#18233B"/><TextBlock Text="отличная работа" FontSize="11" Foreground="#21A67A"/></StackPanel></Border>
+                <Border Grid.Column="2" Background="White" CornerRadius="16" Padding="20"><StackPanel Spacing="12"><TextBlock Text="{Binding LearningMetricTitle}" Classes="muted"/><TextBlock Text="{Binding LearningMetricValue}" FontSize="27" FontWeight="Bold" Foreground="#5548E8"/><TextBlock Text="{Binding LearningMetricFootnote}" FontSize="11" Foreground="#8C98AC"/></StackPanel></Border>
+                <Border Grid.Column="3" Background="#5548E8" CornerRadius="16" Padding="20"><StackPanel Spacing="12"><TextBlock Text="Следующий шаг" Foreground="#DCD9FF"/><TextBlock Text="Выберите урок" FontSize="20" FontWeight="Bold" Foreground="White"/><Button Content="Найти курс  →" Command="{Binding ShowCatalogCommand}" Background="White" Foreground="#5548E8" HorizontalAlignment="Left" Padding="12,7"/></StackPanel></Border>
+              </Grid>
+              <Grid ColumnDefinitions="*,300" ColumnSpacing="18">
+                <Border Background="White" CornerRadius="16" Padding="22"><StackPanel Spacing="16"><Grid ColumnDefinitions="*,Auto"><TextBlock Text="Популярные курсы" FontSize="18" FontWeight="Bold" Foreground="#18233B"/><Button Grid.Column="1" Content="Весь каталог →" Command="{Binding ShowCatalogCommand}" Background="Transparent" Foreground="#5548E8" Padding="6"/></Grid>
+                  <ItemsControl ItemsSource="{Binding Courses}"><ItemsControl.ItemTemplate><DataTemplate><Border BorderBrush="#EFF1F6" BorderThickness="0,0,0,1" Padding="0,12"><Grid ColumnDefinitions="44,*,Auto"><Border Width="40" Height="40" Background="#F1EFFF" CornerRadius="12"><TextBlock Text="✦" Foreground="#5548E8" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="12,1"><TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="#24304A"/><TextBlock Text="{Binding Category}" FontSize="12" Foreground="#8491A7"/></StackPanel><Button Grid.Column="2" Content="Открыть" Command="{Binding $parent[Window].DataContext.OpenCourseCommand}" CommandParameter="{Binding}" Background="#F2F1FF" Foreground="#5548E8" Padding="11,7"/></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                </StackPanel></Border>
+                <Border Grid.Column="1" Background="White" CornerRadius="16" Padding="22"><StackPanel Spacing="12"><TextBlock Text="Последние действия" FontSize="18" FontWeight="Bold" Foreground="#18233B"/><TextBlock Text="Пока нет действий." Classes="muted" IsVisible="{Binding !HasActivities}"/><ItemsControl ItemsSource="{Binding RecentActivities}"><ItemsControl.ItemTemplate><DataTemplate><Border BorderBrush="#EFF1F6" BorderThickness="0,0,0,1" Padding="0,10"><TextBlock Text="{Binding}" Foreground="#59667D" FontSize="12" TextWrapping="Wrap"/></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl><Button Content="Мои курсы" Command="{Binding ShowMyCoursesCommand}" Background="#5548E8" Foreground="White" HorizontalAlignment="Left" Padding="11,7"/></StackPanel></Border>
+              </Grid>
+            </StackPanel>
+
+            <!-- Catalog -->
+            <StackPanel IsVisible="{Binding IsCatalog}" Spacing="20">
+              <Grid ColumnDefinitions="*,Auto"><StackPanel><TextBlock Text="Каталог курсов" Classes="h1"/><TextBlock Text="Выберите направление и начните учиться." Classes="muted" Margin="0,7,0,0"/></StackPanel><Button Grid.Column="1" Content="＋ Создать курс" Command="{Binding NewCourseCommand}" Classes="primary" IsVisible="{Binding IsTeacher}"/></Grid>
+              <Border Background="White" CornerRadius="14" Padding="14"><Grid ColumnDefinitions="*,220"><TextBox Text="{Binding SearchText}" PlaceholderText="⌕  Поиск по курсам..."/><ComboBox Grid.Column="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" Margin="12,0,0,0"/></Grid></Border>
+              <TextBlock Text="Ничего не найдено. Измените запрос или категорию." Classes="muted" IsVisible="{Binding !HasSearchResults}"/><ItemsControl ItemsSource="{Binding VisibleCourses}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel Orientation="Horizontal" ItemWidth="340" ItemHeight="255"/></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate><Border Width="320" Height="235" Background="White" CornerRadius="16" Padding="18" Margin="0,0,15,15" BorderBrush="#E9EDF4" BorderThickness="1"><Grid RowDefinitions="Auto,*,Auto"><Grid ColumnDefinitions="45,*,Auto"><Border Width="43" Height="43" Background="#F0EEFF" CornerRadius="13"><TextBlock Text="◈" Foreground="#5548E8" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="10,1"><TextBlock Text="{Binding Category}" FontSize="11" Foreground="#5548E8" FontWeight="SemiBold"/><TextBlock Text="{Binding Teacher.FullName}" FontSize="11" Foreground="#8692A8"/></StackPanel><TextBlock Grid.Column="2" Text="✧" FontSize="18" Foreground="#E8A34B"/></Grid><StackPanel Grid.Row="1" Margin="0,14,0,8" Spacing="8"><TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold" Foreground="#18233B" TextWrapping="Wrap"/><TextBlock Text="{Binding Description}" FontSize="12" Foreground="#75829A" TextWrapping="Wrap" MaxHeight="50"/><TextBlock Text="{Binding Lessons.Count}" FontSize="11" Foreground="#8692A8"/></StackPanel><Button Grid.Row="2" Content="Подробнее  →" Command="{Binding $parent[Window].DataContext.OpenCourseCommand}" CommandParameter="{Binding}" Classes="primary" HorizontalAlignment="Stretch"/></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </StackPanel>
+
+            <!-- My courses -->
+            <StackPanel IsVisible="{Binding IsMyCourses}" Spacing="20"><StackPanel><TextBlock Text="Мои курсы" Classes="h1"/><TextBlock Text="Ваши занятия и актуальный прогресс." Classes="muted" Margin="0,7,0,0"/></StackPanel><TextBlock Text="Вы ещё не записались на курсы. Откройте каталог и выберите первый курс." Classes="muted" IsVisible="{Binding !HasMyCourses}"/><ItemsControl ItemsSource="{Binding MyCourses}"><ItemsControl.ItemTemplate><DataTemplate><Border Background="White" CornerRadius="15" Padding="18" Margin="0,0,0,12"><Grid ColumnDefinitions="52,*,Auto"><Border Width="46" Height="46" Background="#F0EEFF" CornerRadius="14"><TextBlock Text="▦" Foreground="#5548E8" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="13,0"><TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="17"/><TextBlock Text="{Binding Category}" Foreground="#8390A5" FontSize="12" Margin="0,5"/><StackPanel Orientation="Horizontal" Spacing="5"><TextBlock Text="Прогресс:" Foreground="#5548E8" FontSize="12"/><TextBlock Text="{Binding StudentProgressPercent}" Foreground="#5548E8" FontSize="12"/><TextBlock Text="%" Foreground="#5548E8" FontSize="12"/></StackPanel></StackPanel><Button Grid.Column="2" Content="Продолжить →" Command="{Binding $parent[Window].DataContext.OpenCourseCommand}" CommandParameter="{Binding}" Classes="primary" VerticalAlignment="Center"/></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel>
+
+            <StackPanel IsVisible="{Binding IsNewCourse}" Spacing="17" MaxWidth="850" HorizontalAlignment="Left">
+              <Button Content="← Назад в каталог" Command="{Binding ShowCatalogCommand}" Background="Transparent" Foreground="#5548E8" HorizontalAlignment="Left" Padding="0,5"/>
+              <TextBlock Text="Новый курс" Classes="h1"/>
+              <Border Background="White" CornerRadius="16" Padding="24"><StackPanel Spacing="12"><TextBlock Text="Название" FontWeight="SemiBold"/><TextBox Text="{Binding CourseTitle}" PlaceholderText="Например, основы программирования"/><TextBlock Text="Описание" FontWeight="SemiBold"/><TextBox Text="{Binding CourseDescription}" PlaceholderText="Чему научится ученик" AcceptsReturn="True" MinHeight="90" TextWrapping="Wrap"/><TextBlock Text="Категория" FontWeight="SemiBold"/><TextBox Text="{Binding CourseCategory}" PlaceholderText="Разработка, дизайн, языки..."/><Button Content="Создать курс" Command="{Binding SaveCourseCommand}" Classes="primary" HorizontalAlignment="Left"/></StackPanel></Border>
+            </StackPanel>
+
+            <!-- Course details and lesson reader -->
+            <StackPanel IsVisible="{Binding IsCourseDetails}" Spacing="17">
+              <Button Content="← Назад в каталог" Command="{Binding ShowCatalogCommand}" Background="Transparent" Foreground="#5548E8" HorizontalAlignment="Left" Padding="0,5"/>
+              <Border Background="#5548E8" CornerRadius="20" Padding="28"><Grid ColumnDefinitions="*,Auto"><StackPanel Spacing="9"><TextBlock Text="{Binding SelectedCourse.Category}" Foreground="#DCD9FF"/><TextBlock Text="{Binding SelectedCourse.Title}" FontSize="29" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/><TextBlock Text="{Binding SelectedCourse.Description}" Foreground="#E8E6FF" TextWrapping="Wrap"/><TextBlock Text="{Binding SelectedCourse.Teacher.FullName}" Foreground="#DCD9FF" Margin="0,5"/><TextBlock Text="{Binding CourseProgressText}" Foreground="#E8E6FF" IsVisible="{Binding IsStudent}" FontWeight="SemiBold"/></StackPanel><StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="8"><Button Content="Записаться на курс" Command="{Binding EnrollCommand}" Background="White" Foreground="#5548E8" IsVisible="{Binding IsStudent}"/><Button Content="Сохранить курс" Command="{Binding SaveCourseCommand}" Background="White" Foreground="#5548E8" IsVisible="{Binding CanManageCourse}"/><Button Content="Удалить курс" Command="{Binding AskDeleteCourseCommand}" Classes="danger" IsVisible="{Binding CanManageCourse}"/></StackPanel></Grid></Border>
+              <Border Background="White" CornerRadius="16" Padding="18" IsVisible="{Binding CanManageCourse}"><StackPanel Spacing="9"><TextBlock Text="Редактирование курса" FontSize="17" FontWeight="Bold"/><TextBox Text="{Binding CourseTitle}" PlaceholderText="Название курса"/><TextBox Text="{Binding CourseCategory}" PlaceholderText="Категория"/><TextBox Text="{Binding CourseDescription}" PlaceholderText="Описание" AcceptsReturn="True" MinHeight="65" TextWrapping="Wrap"/></StackPanel></Border>
+              <Border Background="White" CornerRadius="16" Padding="18" IsVisible="{Binding CanManageCourse}"><StackPanel Spacing="8"><TextBlock Text="Записавшиеся ученики" FontSize="17" FontWeight="Bold"/><ItemsControl ItemsSource="{Binding TeacherProgress}"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" Foreground="#59667D" Padding="2,5"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl><TextBlock Text="На курс пока никто не записался." Classes="muted" IsVisible="{Binding !HasTeacherProgress}"/></StackPanel></Border>
+              <Border Background="#FFF7E8" CornerRadius="10" Padding="12" IsVisible="{Binding ConfirmLessonDelete}"><StackPanel Orientation="Horizontal" Spacing="12"><TextBlock Text="Удалить урок? История прохождения будет сохранена." VerticalAlignment="Center"/><Button Content="Удалить" Command="{Binding DeleteLessonCommand}" Classes="danger"/><Button Content="Отмена" Command="{Binding CancelDeleteLessonCommand}"/></StackPanel></Border>
+              <Border Background="#FFF7E8" CornerRadius="10" Padding="12" IsVisible="{Binding ConfirmDelete}"><StackPanel Orientation="Horizontal" Spacing="12"><TextBlock Text="Удалить курс и уроки без истории прохождения?" VerticalAlignment="Center"/><Button Content="Удалить" Command="{Binding DeleteCourseCommand}" Classes="danger"/><Button Content="Отмена" Command="{Binding CancelDeleteCommand}"/></StackPanel></Border>
+              <Border Background="White" CornerRadius="16" Padding="22"><StackPanel Spacing="14"><TextBlock Text="Программа курса" FontSize="19" FontWeight="Bold"/><ItemsControl ItemsSource="{Binding SelectedLessons}"><ItemsControl.ItemTemplate><DataTemplate><Border BorderBrush="#EDF0F5" BorderThickness="0,0,0,1" Padding="0,12"><Grid ColumnDefinitions="38,*,Auto"><Border Width="32" Height="32" Background="#F0EEFF" CornerRadius="10"><TextBlock Text="{Binding OrderNumber}" Foreground="#5548E8" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="10,0"><TextBlock Text="{Binding Title}" FontWeight="SemiBold"/><TextBlock Text="{Binding Description}" Foreground="#8490A5" FontSize="12" TextWrapping="Wrap"/></StackPanel><StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6"><Button Content="Прочитать" Command="{Binding $parent[Window].DataContext.ReadLessonCommand}" CommandParameter="{Binding}" Background="#F0EEFF" Foreground="#5548E8" Padding="10,6"/><Button Content="✓ Завершить" Command="{Binding $parent[Window].DataContext.CompleteLessonCommand}" CommandParameter="{Binding}" Classes="primary" Padding="10,6" IsVisible="{Binding CanCompleteForCurrentStudent}"/><TextBlock Text="✓ Пройден" Foreground="#16845F" VerticalAlignment="Center" IsVisible="{Binding ShowCompletedForCurrentStudent}"/><Button Content="Изменить" Command="{Binding $parent[Window].DataContext.EditLessonCommand}" CommandParameter="{Binding}" IsVisible="{Binding $parent[Window].DataContext.CanManageCourse}" Padding="10,6"/><Button Content="Удалить" Command="{Binding $parent[Window].DataContext.AskDeleteLessonCommand}" CommandParameter="{Binding}" Classes="danger" IsVisible="{Binding $parent[Window].DataContext.CanManageCourse}" Padding="10,6"/></StackPanel></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl><TextBlock Text="В этом курсе пока нет уроков." Classes="muted" IsVisible="{Binding !HasLessons}"/></StackPanel></Border>
+              <Border Background="White" CornerRadius="16" Padding="22" IsVisible="{Binding SelectedLesson, Converter={x:Static converters:ObjectConverters.IsNotNull}}"><StackPanel Spacing="10"><TextBlock Text="{Binding LessonTitle}" Classes="h1" FontSize="22"/><TextBlock Text="{Binding LessonDescription}" Classes="muted"/><TextBlock Text="{Binding LessonContent}" TextWrapping="Wrap" LineHeight="22" Foreground="#37445B"/></StackPanel></Border>
+              <Border Background="White" CornerRadius="16" Padding="22" IsVisible="{Binding CanManageCourse}"><StackPanel Spacing="10"><TextBlock Text="Урок курса" FontSize="18" FontWeight="Bold"/><TextBox Text="{Binding LessonTitle}" PlaceholderText="Название урока"/><TextBox Text="{Binding LessonDescription}" PlaceholderText="Краткое описание"/><TextBox Text="{Binding LessonContent}" PlaceholderText="Учебный материал" AcceptsReturn="True" MinHeight="100" TextWrapping="Wrap"/><TextBox Text="{Binding LessonOrder}" PlaceholderText="Порядковый номер"/><Button Content="Сохранить урок" Command="{Binding SaveLessonCommand}" Classes="primary" HorizontalAlignment="Left"/></StackPanel></Border>
+              <TextBlock Text="{Binding StatusMessage}" Foreground="#16845F" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- Profile -->
+            <StackPanel IsVisible="{Binding IsProfile}" Spacing="19" MaxWidth="720" HorizontalAlignment="Left"><StackPanel><TextBlock Text="Личный кабинет" Classes="h1"/><TextBlock Text="Управляйте данными своего профиля." Classes="muted" Margin="0,7,0,0"/></StackPanel><Border Background="White" CornerRadius="16" Padding="24"><StackPanel Spacing="13"><TextBlock Text="Имя и фамилия" FontWeight="SemiBold"/><TextBox Text="{Binding FullName}"/><TextBlock Text="Электронная почта" FontWeight="SemiBold"/><TextBox Text="{Binding Email}"/><TextBlock Text="Роль" FontWeight="SemiBold"/><TextBlock Text="{Binding RoleDisplay}" Foreground="#5548E8"/><Button Content="Сохранить профиль" Command="{Binding SaveProfileCommand}" Classes="primary" HorizontalAlignment="Left" Margin="0,8,0,0"/><TextBlock Text="{Binding StatusMessage}" Foreground="#16845F"/></StackPanel></Border><Border Background="#F0EEFF" CornerRadius="14" Padding="20"><StackPanel Spacing="7"><TextBlock Text="Ваши показатели" FontSize="17" FontWeight="Bold" Foreground="#28255B"/><StackPanel Orientation="Horizontal" Spacing="5"><TextBlock Text="Курсов в кабинете:" Foreground="#56527F"/><TextBlock Text="{Binding CourseCount}" Foreground="#56527F"/></StackPanel><StackPanel Orientation="Horizontal" Spacing="5"><TextBlock Text="Пройдено уроков:" Foreground="#56527F"/><TextBlock Text="{Binding LessonCount}" Foreground="#56527F"/></StackPanel><StackPanel Orientation="Horizontal" Spacing="5"><TextBlock Text="Прогресс обучения:" Foreground="#56527F"/><TextBlock Text="{Binding ProgressText}" Foreground="#56527F"/></StackPanel><TextBlock Text="Файл базы данных:" FontWeight="SemiBold" Margin="0,8,0,0"/><TextBlock Text="{Binding DatabaseLocation}" FontSize="11" Foreground="#737096" TextWrapping="Wrap"/></StackPanel></Border></StackPanel>
+
+            <!-- Administration -->
+            <StackPanel IsVisible="{Binding IsAdmin}" Spacing="18">
+              <Grid ColumnDefinitions="*,Auto"><StackPanel><TextBlock Text="Управление пользователями" Classes="h1"/><TextBlock Text="Добавляйте преподавателей и учеников, обновляйте их карточки." Classes="muted" Margin="0,7,0,0"/></StackPanel><Button Grid.Column="1" Content="＋ Новый курс" Command="{Binding NewCourseCommand}" Classes="primary"/></Grid>
+              <Border Background="White" CornerRadius="15" Padding="19"><StackPanel Spacing="10"><TextBlock Text="Карточка пользователя" FontSize="17" FontWeight="Bold"/><Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10"><TextBox Text="{Binding UserNameInput}" PlaceholderText="Имя"/><TextBox Grid.Column="1" Text="{Binding UserEmailInput}" PlaceholderText="Почта"/><TextBox Grid.Column="2" Text="{Binding UserPasswordInput}" PasswordChar="●" PlaceholderText="Пароль для нового"/><ComboBox Grid.Column="3" ItemsSource="{Binding UserRoles}" SelectedItem="{Binding UserRoleInput}"/></Grid><StackPanel Orientation="Horizontal" Spacing="9"><Button Content="Сохранить пользователя" Command="{Binding SaveUserCommand}" Classes="primary"/><Button Content="Очистить форму" Command="{Binding ClearUserFormCommand}"/></StackPanel><TextBlock Text="{Binding StatusMessage}" Foreground="#16845F"/></StackPanel></Border>
+              <Border Background="#FFF7E8" CornerRadius="10" Padding="12" IsVisible="{Binding ConfirmUserDelete}"><StackPanel Orientation="Horizontal" Spacing="10"><TextBlock Text="Удалить пользователя?" VerticalAlignment="Center"/><Button Content="Удалить" Command="{Binding DeleteUserCommand}" Classes="danger"/><Button Content="Отмена" Command="{Binding CancelDeleteUserCommand}"/></StackPanel></Border><TextBox Text="{Binding UserSearchText}" PlaceholderText="⌕  Поиск по имени, почте или роли"/><TextBlock Text="Пользователи не найдены." Classes="muted" IsVisible="{Binding !HasUsers}"/><ItemsControl ItemsSource="{Binding VisibleUsers}"><ItemsControl.ItemTemplate><DataTemplate><Border Background="White" CornerRadius="12" Padding="14" Margin="0,0,0,8"><Grid ColumnDefinitions="42,*,130,Auto,Auto"><Border Width="38" Height="38" Background="#F0EEFF" CornerRadius="19"><TextBlock Text="{Binding FullName}" FontSize="11" Foreground="#5548E8" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Grid.Column="1" Margin="10,0"><TextBlock Text="{Binding FullName}" FontWeight="SemiBold"/><TextBlock Text="{Binding Email}" FontSize="12" Foreground="#8390A5"/></StackPanel><TextBlock Grid.Column="2" Text="{Binding Role}" VerticalAlignment="Center" Foreground="#5548E8"/><Button Grid.Column="3" Content="Изменить" Command="{Binding $parent[Window].DataContext.EditUserCommand}" CommandParameter="{Binding}" Padding="10,6"/><Button Grid.Column="4" Content="Удалить" Command="{Binding $parent[Window].DataContext.AskDeleteUserCommand}" CommandParameter="{Binding}" Classes="danger" Padding="10,6"/></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
